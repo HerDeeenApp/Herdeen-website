@@ -54,3 +54,12 @@ Add folders such as `components/`, `lib/` or new pages only when you need them.
 
 - **Colours and fonts:** use tokens (`bg-primary`, `text-muted-foreground`). Never hard-code hex; add a token to `globals.css`.
 - **Images:** use `next/image`; put assets in `public/images/<page>/`.
+
+## SEO
+
+- **Every new page** needs `export const metadata = pageMetadata({ title, description, path })` (from `@/lib/metadata`) with a unique description, and its path added to `routes` in `src/lib/site.ts` (that feeds the sitemap).
+- Exactly **one `<h1>` per page**; then `h2`, `h3` in order.
+- Every image needs meaningful `alt` text; use `next/image`.
+- Site name, description, socials and keywords live in `src/lib/site.ts`.
+- Set `NEXT_PUBLIC_SITE_URL` to the live domain (see `.env.example`).
+- Already wired up: favicon/app icons, share image (`opengraph-image.tsx`), `robots.txt`, `sitemap.xml`, web manifest, theme colour, Organization + WebSite structured data.

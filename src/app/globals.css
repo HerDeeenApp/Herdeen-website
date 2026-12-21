@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 @theme {
   --color-primary: #bc66ff;
   --color-primary-foreground: #ffffff; /* text on primary buttons */
