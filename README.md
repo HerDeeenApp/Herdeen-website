@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HerDeen Website
 
-## Getting Started
+Next.js 16 (App Router) · Tailwind CSS v4 · TypeScript
 
-First, run the development server:
+Design: [Figma: HerDeen Edu Plan](https://www.figma.com/design/5pB9IxZELUE3OyurueLekJ/HerDeen-Edu-Plan)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script              | What it does                          |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Start dev server                      |
+| `npm run build`     | Production build                      |
+| `npm run lint`      | ESLint                                |
+| `npm run typecheck` | TypeScript check                      |
+| `npm run format`    | Prettier (sorts Tailwind classes too) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├─ app/
+│  ├─ layout.tsx        # fonts, Navbar + Footer around every page
+│  ├─ page.tsx          # Home (/)
+│  ├─ globals.css       # design tokens (colours, fonts)
+│  └─ (pages)/          # other pages; "(pages)" is not part of the URL
+│     └─ about/page.tsx # /about
+└─ components/
+   ├─ layout/           # Navbar, Footer
+   └─ home/             # Home page sections (Hero…)
+```
 
-## Learn More
+Don't rename `(pages)` to `pages`: a plain `pages` folder switches Next.js to its old Pages Router.
 
-To learn more about Next.js, take a look at the following resources:
+Add folders such as `components/`, `lib/` or new pages only when you need them.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Team workflow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Branches:** `page/<page-name>` (e.g. `page/about`), `feat/<thing>`, `fix/<thing>`.
+2. Always branch off the latest `main`:
+   ```bash
+   git checkout main && git pull
+   git checkout -b page/about
+   # ...work...
+   git push -u origin page/about   # then open a PR into main
+   ```
+3. Before pushing: `npm run lint && npm run typecheck && npm run format`.
 
-## Deploy on Vercel
+## Conventions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Colours and fonts:** use tokens (`bg-primary`, `text-muted-foreground`). Never hard-code hex; add a token to `globals.css`.
+- **Images:** use `next/image`; put assets in `public/images/<page>/`.
