@@ -11,7 +11,6 @@ function getSiteUrl() {
 export const site = {
   name: "HerDeen",
   url: getSiteUrl().replace(/\/$/, ""),
-  // DRAFT copy: replace with the final wording from the team.
   tagline: "Your faith companion, made for Muslim women",
   description:
     "HerDeen helps Muslim women plan their days, track their worship and cycle, and grow in their deen, all in one app.",
@@ -35,6 +34,5 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/company/herdeen/" },
     { label: "Substack", href: "https://substack.com/@herdeen" },
   ],
-  // Pages listed in the sitemap. Add every new public page here.
   routes: ["/", "/about"],
 } as const;

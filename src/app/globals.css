@@ -8,12 +8,102 @@
   --color-foreground: #13181c; /* Figma: text/primary */
   --color-muted-foreground: #5b6268; /* Figma: text/secondary */
 
-  --color-background: #ffffff;
-  --color-border: #e5e7eb;
+  --color-background: #f7f7f7;
+  --color-border: #0000001a;
 
   --font-sans: var(--font-poppins);
 }
 
 body {
   @apply bg-background text-foreground font-sans;
+}
+
+/*
+ * Pill outline used by nav links and the "Get the App" button.
+ * Hover: a thin border fades in while a comet of light circles it.
+ * Active page: the border stays, and the comet runs one lap when the page opens.
+ */
+@property --comet-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.comet-pill {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  transition:
+    border-color 0.4s ease,
+    color 0.3s ease;
+}
+
+.comet-pill:hover,
+.comet-pill[data-active="true"] {
+  border-color: var(--color-border);
+}
+
+.comet-pill::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  /* Faint tail growing into a bright head. */
+  background: conic-gradient(
+    from var(--comet-angle),
+    transparent 0deg 230deg,
+    rgb(188 102 255 / 0.12) 290deg,
+    rgb(188 102 255 / 0.55) 335deg,
+    var(--color-primary) 358deg,
+    transparent 360deg
+  );
+  /* Only show the gradient on the 1px ring, not the inside. */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.comet-pill[data-active="true"]::before {
+  animation: comet-once 1.8s cubic-bezier(0.45, 0, 0.2, 1) 0.1s 1 both;
+}
+
+.comet-pill:hover::before {
+  opacity: 1;
+  animation: comet-spin 2.6s linear infinite;
+}
+
+@keyframes comet-spin {
+  to {
+    --comet-angle: 360deg;
+  }
+}
+
+@keyframes comet-once {
+  0% {
+    --comet-angle: 0deg;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    --comet-angle: 360deg;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comet-pill::before {
+    display: none;
+  }
 }
