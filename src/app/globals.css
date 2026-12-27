@@ -4,6 +4,13 @@
   --color-primary: #bc66ff;
   --color-primary-foreground: #ffffff; /* text on primary buttons */
   --color-secondary: #fc89c5;
+  --color-lilac: #c371e5;
+
+  /* Feature cards: the colours above at 30%, flattened so nothing shows through. */
+  --color-pink-soft: #FC89C54D; /* secondary 30% on background */
+  --color-lilac-soft: #C572E34D; /* lilac 30% on background */
+  --color-pink-tint: #FC89C54D; /* secondary 30% on white */
+  --color-lilac-tint: #C572E34D; /* lilac 30% on white */
 
   --color-foreground: #13181c; /* Figma: text/primary */
   --color-muted-foreground: #5b6268; /* Figma: text/secondary */

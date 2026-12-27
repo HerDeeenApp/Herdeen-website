@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-
 export const phoneScreens: { key: string; src: string; alt: string }[] = [
   {
     key: "home",
@@ -18,7 +17,7 @@ export const phoneScreens: { key: string; src: string; alt: string }[] = [
   // { key: "cycle", src: "/images/screens/Cycle.png", alt: "HerDeen My Cycle screen" },
 ];
 
-// Where the full export sits relative to the phone body 
+// Where the full export sits relative to the phone body
 const EXPORT = { width: 555, height: 992, bodyX: 69, bodyY: 40, bodyW: 395, bodyH: 832 };
 const imageBox = {
   left: `${(-EXPORT.bodyX / EXPORT.bodyW) * 100}%`,

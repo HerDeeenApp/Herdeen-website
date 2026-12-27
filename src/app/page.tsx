@@ -1,5 +1,5 @@
 import { Hero } from "@/components/home/Hero";
-import { BuiltForPlaceholder } from "@/components/home/BuiltForPlaceholder";
+import { BuiltFor } from "@/components/home/BuiltFor";
 import { PhoneJourney } from "@/components/home/phone/PhoneJourney";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
@@ -12,7 +12,7 @@ export default function HomePage() {
     // Sections inside PhoneJourney share the traveling phone (see phone/PhoneJourney.tsx).
     <PhoneJourney>
       <Hero />
-      <BuiltForPlaceholder />
+      <BuiltFor />
     </PhoneJourney>
   );
 }
