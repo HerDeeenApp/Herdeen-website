@@ -8,7 +8,10 @@
   --color-foreground: #13181c; /* Figma: text/primary */
   --color-muted-foreground: #5b6268; /* Figma: text/secondary */
 
+  --color-subtle: #acacac; /* placeholders, footer headings, captions */
+
   --color-background: #f7f7f7;
+  --color-surface: #f5f5f5; /* footer */
   --color-border: #0000001a;
 
   --font-sans: var(--font-poppins);
@@ -105,5 +108,65 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .comet-pill::before {
     display: none;
+  }
+}
+
+/*
+ * Scroll reveal, used by <Reveal>: content fades up as it enters the screen.
+ * Set the stagger with style={{ "--reveal-delay": "120ms" }} (the delay prop does this).
+ */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/*
+ * Traveling phone (<PhoneJourney>). While it's active, the static phone in each
+ * <PhoneSlot> is hidden and the single flying phone is shown instead.
+ */
+.journey-phone {
+  display: none;
+}
+[data-journey="on"] .journey-phone {
+  display: block;
+}
+[data-journey="on"] .phone-slot-static {
+  visibility: hidden;
+}
+
+/* Page-load entrance: fade up. Stagger with style={{ "--rise-delay": "150ms" }}. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 1s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
   }
 }

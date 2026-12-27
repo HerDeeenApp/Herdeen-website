@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { site } from "@/lib/site";
 
 const features = [
   { label: "AI Planner", href: "/features/ai-planner" },
@@ -18,17 +19,12 @@ const links = [
   { label: "Donate", href: "/donate" },
 ];
 
-// TODO: point at the App Store / Play Store (or a download section) once available.
-const appHref = "/#get-the-app";
+const appHref = site.appUrl;
 
 function isActive(pathname: string | null, href: string) {
   return !!pathname && (pathname === href || pathname.startsWith(`${href}/`));
 }
 
-/**
- * Reads the current path for active-link styles. Wrapped in Suspense so pages with
- * request-time params (e.g. /articles/[slug]) can still prerender the navbar.
- */
 function WithPathname({ children }: { children: (pathname: string | null) => ReactNode }) {
   return (
     <Suspense fallback={children(null)}>
@@ -66,24 +62,26 @@ export function Navbar() {
     >
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 lg:h-[78px] lg:px-6"
+        className="mx-auto flex h-16 items-center justify-between px-5 lg:h-20.25 lg:px-[9.38rem]"
       >
         <Link href="/" aria-label="HerDeen home" onClick={() => setMenuOpen(false)}>
           <Image
             src="/images/full-logo.svg"
             alt="HerDeen"
             width={147}
-            height={33}
+            height={32}
             priority
-            className="h-7 w-auto lg:h-[33px]"
+            className="h-7 w-auto lg:h-8"
           />
         </Link>
 
         {/* Desktop */}
         <WithPathname>
           {(pathname) => (
-            <div className="hidden items-center gap-8 lg:flex">
-              <ul className="text-muted-foreground flex items-center gap-2 text-sm">
+            // lg:contents removes this wrapper from layout, so the menu and button
+            // become direct children of <nav> and justify-between spaces all three.
+            <div className="hidden lg:contents">
+              <ul className="text-muted-foreground flex items-center gap-3 text-sm">
                 <li>
                   <FeaturesDropdown pathname={pathname} />
                 </li>
@@ -95,7 +93,7 @@ export function Navbar() {
                         href={link.href}
                         data-active={active}
                         aria-current={active ? "page" : undefined}
-                        className="comet-pill hover:text-foreground data-[active=true]:text-foreground block px-5 py-2"
+                        className="comet-pill hover:text-foreground data-[active=true]:text-foreground block px-5 py-1"
                       >
                         {link.label}
                       </Link>
@@ -106,7 +104,7 @@ export function Navbar() {
               <Link
                 href={appHref}
                 data-active="true"
-                className="comet-pill text-primary px-5 py-2 text-sm font-semibold"
+                className="comet-pill text-primary px-5 py-[0.59rem] text-sm font-semibold"
               >
                 Get the App
               </Link>
