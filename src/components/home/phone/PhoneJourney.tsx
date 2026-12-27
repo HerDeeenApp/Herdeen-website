@@ -1,14 +1,38 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { PHONE_WIDTH, PhoneMockup } from "./PhoneMockup";
-import { PhoneScreen, phoneScreens } from "./screens";
+import { StepScreens, journeySteps } from "./screens";
+
+type SetVariant = (step: number, variant: number) => void;
+const VariantContext = createContext<SetVariant>(() => {});
+
+/**
+ * For sections whose phone changes (like the features tabs): call it with the
+ * step and the screen to show. If the section's layout moved the slot too, the
+ * phone glides to the new spot.
+ */
+export const usePhoneVariant = () => useContext(VariantContext);
 
 export function PhoneJourney({ children }: { children: ReactNode }) {
   const container = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
   const tilt = useRef<HTMLDivElement>(null);
+  const relayout = useRef<(() => void) | null>(null);
+  const [variants, setVariants] = useState<number[]>(() => journeySteps.map(() => 0));
+
+  const setVariant = useCallback<SetVariant>((step, variant) => {
+    setVariants((v) => (v[step] === variant ? v : v.map((x, i) => (i === step ? variant : x))));
+  }, []);
 
   useGSAP(
     () => {
@@ -77,7 +101,30 @@ export function PhoneJourney({ children }: { children: ReactNode }) {
           }
         });
 
+        // A slot moved without scrolling (e.g. a tab flipped the layout):
+        // re-measure, then glide from where the phone was to where it now belongs.
+        relayout.current = () => {
+          const el = phone.current!;
+          const read = () => ({
+            x: Number(gsap.getProperty(el, "x")),
+            y: Number(gsap.getProperty(el, "y")),
+            scale: Number(gsap.getProperty(el, "scale")),
+          });
+          const from = read();
+          ScrollTrigger.refresh();
+          const to = read();
+          const dx = to.x - from.x;
+          if (Math.abs(dx) < 1 && Math.abs(to.y - from.y) < 1) return;
+          gsap.fromTo(el, from, { ...to, duration: 0.85, ease: "power3.inOut" });
+          gsap.to(tilt.current, {
+            keyframes: { rotation: [0, Math.sign(dx) * 4, 0] },
+            duration: 0.85,
+            ease: "sine.inOut",
+          });
+        };
+
         return () => {
+          relayout.current = null;
           delete root.dataset.journey;
         };
       });
@@ -85,27 +132,39 @@ export function PhoneJourney({ children }: { children: ReactNode }) {
     { scope: container },
   );
 
+  // Runs after the commit, when the section's new layout is on the page.
+  const first = useRef(true);
+  useLayoutEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    relayout.current?.();
+  }, [variants]);
+
   return (
-    <div ref={container} className="relative">
-      {children}
-      <div
-        ref={phone}
-        aria-hidden="true"
-        style={{ width: PHONE_WIDTH }}
-        className="journey-phone pointer-events-none absolute top-0 left-0 z-10"
-      >
-        <div ref={tilt}>
-          <div className="rise-in" style={{ "--rise-delay": "350ms" } as React.CSSProperties}>
-            <PhoneMockup>
-              {phoneScreens.map((s, i) => (
-                <div key={s.key} data-journey-screen className="absolute inset-0">
-                  <PhoneScreen index={i} />
-                </div>
-              ))}
-            </PhoneMockup>
+    <VariantContext.Provider value={setVariant}>
+      <div ref={container} className="relative">
+        {children}
+        <div
+          ref={phone}
+          aria-hidden="true"
+          style={{ width: PHONE_WIDTH }}
+          className="journey-phone pointer-events-none absolute top-0 left-0 z-10"
+        >
+          <div ref={tilt}>
+            <div className="rise-in" style={{ "--rise-delay": "350ms" } as React.CSSProperties}>
+              <PhoneMockup>
+                {journeySteps.map((list, step) => (
+                  <div key={list[0].key} data-journey-screen className="absolute inset-0">
+                    <StepScreens step={step} variant={variants[step]} />
+                  </div>
+                ))}
+              </PhoneMockup>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </VariantContext.Provider>
   );
 }

@@ -1,5 +1,6 @@
 import { Hero } from "@/components/home/Hero";
 import { BuiltFor } from "@/components/home/BuiltFor";
+import { Features } from "@/components/home/Features";
 import { PhoneJourney } from "@/components/home/phone/PhoneJourney";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
@@ -13,6 +14,7 @@ export default function HomePage() {
     <PhoneJourney>
       <Hero />
       <BuiltFor />
+      <Features />
     </PhoneJourney>
   );
 }

@@ -92,7 +92,7 @@ export function BuiltFor() {
           scrollTrigger: {
             trigger: slot,
             start: "top 80%",
-            end: "center center", 
+            end: "center center",
             scrub: 0.8,
           },
         });
@@ -127,7 +127,7 @@ export function BuiltFor() {
     <section
       ref={section}
       aria-labelledby="built-for-heading"
-      className="px-5 pt-14 pb-16 lg:px-[9.38rem] lg:pt-24 xl:pb-24"
+      className="overflow-x-clip px-5 pt-14 pb-16 lg:px-[9.38rem] lg:pt-24 xl:pb-24"
     >
       <Reveal>
         <h2

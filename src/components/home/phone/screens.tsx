@@ -1,20 +1,40 @@
 import Image from "next/image";
 
-export const phoneScreens: { key: string; src: string; alt: string }[] = [
-  {
+export type Screen = { key: string; src: string; alt: string };
+
+const screens = {
+  home: {
     key: "home",
     src: "/images/screens/Home.png",
     alt: "HerDeen home screen showing today's Hijri date, the next prayer time, quick links to Salah, Adhkar, Quran and Tasbih, morning adhkar and today's tasks",
   },
-  {
-    key: "built-for",
-    src: "/images/screens/Profile.png",
-    alt: "HerDeen profile screen",
+  profile: { key: "profile", src: "/images/screens/Profile.png", alt: "HerDeen profile screen" },
+  planner: {
+    key: "planner",
+    src: "/images/screens/Planner.png",
+    alt: "HerDeen planner screen with today's tasks listed by time",
   },
-  // Also exported, ready for the next sections:
-  // { key: "solah", src: "/images/screens/Solah.png", alt: "HerDeen Salah screen" },
-  // { key: "planner", src: "/images/screens/Planner.png", alt: "HerDeen planner screen" },
-  // { key: "cycle", src: "/images/screens/Cycle.png", alt: "HerDeen My Cycle screen" },
+  tracker: {
+    key: "tracker",
+    src: "/images/screens/Solah.png",
+    alt: "HerDeen tracker screen showing today's five prayers marked prayed, upcoming or not prayed",
+  },
+  cycle: {
+    key: "cycle",
+    src: "/images/screens/Cycle.png",
+    alt: "HerDeen My Cycle screen showing the period calendar and worship suggestions for the day",
+  },
+} satisfies Record<string, Screen>;
+
+/**
+ * The screens the traveling phone shows, one entry per <PhoneSlot step>.
+ * A step with several screens (like the features tabs) shows one at a time,
+ * picked with the slot's `variant`.
+ */
+export const journeySteps: Screen[][] = [
+  [screens.home],
+  [screens.profile],
+  [screens.planner, screens.tracker, screens.cycle],
 ];
 
 // Where the full export sits relative to the phone body
@@ -26,9 +46,7 @@ const imageBox = {
   height: `${(EXPORT.height / EXPORT.bodyH) * 100}%`,
 };
 
-export function PhoneScreen({ index, priority = false }: { index: number; priority?: boolean }) {
-  const screen = phoneScreens[index];
-  if (!screen) return null;
+export function PhoneScreen({ screen, priority = false }: { screen: Screen; priority?: boolean }) {
   return (
     <div className="absolute" style={imageBox}>
       <Image
@@ -41,4 +59,27 @@ export function PhoneScreen({ index, priority = false }: { index: number; priori
       />
     </div>
   );
+}
+
+/** All screens of a step stacked; only the active one shows (crossfades on change). */
+export function StepScreens({
+  step,
+  variant = 0,
+  priority = false,
+}: {
+  step: number;
+  variant?: number;
+  priority?: boolean;
+}) {
+  const list = journeySteps[step] ?? [];
+  return list.map((screen, i) => (
+    <div
+      key={screen.key}
+      data-active={i === variant}
+      aria-hidden={i !== variant || undefined}
+      className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-out data-[active=true]:opacity-100"
+    >
+      <PhoneScreen screen={screen} priority={priority && i === variant} />
+    </div>
+  ));
 }

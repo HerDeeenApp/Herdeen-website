@@ -1,12 +1,15 @@
 import { PhoneMockup } from "./PhoneMockup";
-import { PhoneScreen } from "./screens";
+import { StepScreens } from "./screens";
 
 export function PhoneSlot({
   step,
+  variant = 0,
   className = "",
   priority = false,
 }: {
   step: number;
+  /** Which of the step's screens to show, for steps with several. */
+  variant?: number;
   className?: string;
   priority?: boolean;
 }) {
@@ -14,7 +17,7 @@ export function PhoneSlot({
     <div data-phone-slot={step} className={className}>
       <div className="phone-slot-static">
         <PhoneMockup>
-          <PhoneScreen index={step} priority={priority} />
+          <StepScreens step={step} variant={variant} priority={priority} />
         </PhoneMockup>
       </div>
     </div>
