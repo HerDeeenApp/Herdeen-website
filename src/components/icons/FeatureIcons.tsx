@@ -1,9 +1,9 @@
 // Feature icons. Quran, Salah and Dua are from Hugeicons (free set, MIT licence):
 // https://hugeicons.com. Qibla is drawn to match. 24×24, 1.5px stroke, currentColor.
 
-type IconProps = { className?: string };
+export type IconProps = { className?: string };
 
-function Svg({ className = "size-6", children }: IconProps & { children: React.ReactNode }) {
+export function Svg({ className = "size-6", children }: IconProps & { children: React.ReactNode }) {
   return (
     <svg
       viewBox="0 0 24 24"

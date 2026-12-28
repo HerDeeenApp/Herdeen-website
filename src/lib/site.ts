@@ -36,5 +36,5 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/company/herdeen/" },
     { label: "Substack", href: "https://substack.com/@herdeen" },
   ],
-  routes: ["/", "/about"],
+  routes: ["/", "/about", "/donate"],
 } as const;

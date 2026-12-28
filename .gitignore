@@ -42,3 +42,10 @@ next-env.d.ts
 
 # keep the env template
 !.env.example
+
+bun.lock
+
+# design files stay local; only the folders are shared (add a .gitkeep to each new one)
+/designs/**
+!/designs/**/
+!/designs/**/.gitkeep
