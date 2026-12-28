@@ -24,11 +24,12 @@ npm run dev   # http://localhost:3000
 ```
 src/
 ├─ app/
-│  ├─ layout.tsx        # fonts, Navbar + Footer around every page
-│  ├─ page.tsx          # Home (/)
+│  ├─ layout.tsx        # fonts, site-wide metadata
 │  ├─ globals.css       # design tokens (colours, fonts)
-│  └─ (pages)/          # other pages; "(pages)" is not part of the URL
-│     └─ about/page.tsx # /about
+│  ├─ (pages)/          # pages with the Navbar + Footer; "(pages)" is not part of the URL
+│  │  ├─ page.tsx       # Home (/)
+│  │  └─ about/page.tsx # /about
+│  └─ (checkout)/       # donation checkout: its own header, no Navbar or Footer
 └─ components/
    ├─ layout/           # Navbar, Footer
    └─ home/             # Home page sections (Hero…)
@@ -54,6 +55,11 @@ Add folders such as `components/`, `lib/` or new pages only when you need them.
 
 - **Colours and fonts:** use tokens (`bg-primary`, `text-muted-foreground`). Never hard-code hex; add a token to `globals.css`.
 - **Images:** use `next/image`; put assets in `public/images/<page>/`.
+
+## Donations
+
+- Campaigns live in `src/lib/campaigns.ts`. The figures, donors and updates there are samples from the design.
+- Payments aren't connected yet: finish `createPayment` and `getReceipt` in `src/lib/payments.ts` (Paystack). Until then the full flow can be previewed in `npm run dev`; in production, donors see a "donations open soon" message.
 
 ## SEO
 
