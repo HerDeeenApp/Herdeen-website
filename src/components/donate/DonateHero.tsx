@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { SproutIcon } from "@/components/icons/DonationIcons";
-import { site } from "@/lib/site";
 
 const delay = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;
 
@@ -91,7 +90,7 @@ export function DonateHero() {
         </h1>
 
         <Link
-          href={site.donateUrl}
+          href="/donate#campaigns"
           className="rise-in bg-primary text-primary-foreground mt-6 inline-flex h-10 items-center rounded-full px-6 text-base font-semibold transition-[box-shadow,filter,scale] duration-300 hover:shadow-[0_10px_24px_-8px_rgb(188_102_255/0.75)] hover:brightness-105 active:scale-[0.97] lg:mt-4"
           style={delay(200)}
         >

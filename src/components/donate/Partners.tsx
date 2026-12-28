@@ -6,18 +6,19 @@ import { CampaignCard } from "./CampaignCard";
 
 // An example of what a partner's campaign could look like, on top of a small pile of cards.
 const example: Campaign = {
+  slug: "",
   title: "Your cause here",
-  organisation: "Your organisation",
+  organiser: { name: "Your organisation" },
   category: "Partner",
   image: "/images/donate/water.jpg",
   imageAlt: "",
-  raised: 1_200_000,
-  goal: 2_000_000,
-  donors: 312,
+  listed: false,
+  progress: { raised: 1_200_000, goal: 2_000_000, donors: 312 },
+  about: "",
 };
 const pile = [
   { campaign: { ...example, image: "/images/donate/mosque.jpg" }, rotate: "" },
-  { campaign: campaigns[0], rotate: "rotate-6" },
+  { campaign: campaigns[1], rotate: "rotate-6" },
   { campaign: example, rotate: "rotate-12" },
 ];
 
