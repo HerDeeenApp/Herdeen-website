@@ -30,11 +30,13 @@ export const site = {
   twitterHandle: "@OfficialHerDeen",
   // TODO: App Store / Play Store link (or a download section) once available.
   appUrl: "/#get-the-app",
+  // TODO: checkout link once a payment provider is chosen. Until then, Donate buttons go to the campaigns.
+  donateUrl: "/donate#campaigns",
   socials: [
     { label: "X", href: "https://x.com/OfficialHerDeen" },
     { label: "Instagram", href: "https://www.instagram.com/herdeen_app" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/herdeen/" },
     { label: "Substack", href: "https://substack.com/@herdeen" },
   ],
-  routes: ["/", "/about"],
+  routes: ["/", "/about", "/donate"],
 } as const;
