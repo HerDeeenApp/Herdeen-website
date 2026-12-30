@@ -1,0 +1,28 @@
+<svg width="616" height="350" viewBox="0 0 616 350" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_1964_20515)">
+<path d="M0 24C0 10.7452 10.7452 0 24 0H592C605.255 0 616 10.7452 616 24V326C616 339.255 605.255 350 592 350H24C10.7452 350 0 339.255 0 326V24Z" fill="#FC89C5" fill-opacity="0.15"/>
+<path d="M-288 125.391C-231.5 35.8893 -146 0.0186846 -50 13.8911C37.5 32.3916 157.5 176.392 125 233.891C90 280.891 6.5 228.891 67.5 161.891C116.209 108.391 192.5 79.8908 264.5 97.3907C377.5 137.891 396 220.892 580.5 233.891C719.5 230.892 739.5 185.391 798.5 116.391" stroke-width="4" stroke="url(#paint0_linear_1964_20515)"/>
+<circle cx="440" cy="207" r="85" fill="#FC89C5"/>
+<circle cx="439.793" cy="206.794" r="58.3656" fill="#DF4B98"/>
+<circle cx="440.244" cy="207.243" r="32.3888" fill="#FC89C5"/>
+<circle cx="439.824" cy="206.823" r="12.3612" fill="#DF4B98"/>
+<path d="M524.646 243.055L562.156 219.889L434.902 207.165L493.757 277.144L503.301 267.601L517.617 253.287L451.331 215.349L524.646 243.055Z" fill-rule="evenodd" clip-rule="evenodd" fill="#BC66FF"/>
+<use xlink:href="#stroke0_1964_20515" fill="#BC66FF"/>
+<use xlink:href="#stroke0_1964_20515" fill="black" fill-opacity="0.2"/>
+<use xlink:href="#stroke0_1964_20515" fill="black" fill-opacity="0.2"/>
+<use xlink:href="#stroke1_1964_20515" fill="#BC66FF"/>
+<use xlink:href="#stroke1_1964_20515" fill="black" fill-opacity="0.2"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1964_20515" x1="-288" y1="131.482" x2="798.5" y2="131.482" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FC89C5" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#FC89C5"/>
+<stop offset="1" stop-color="#FC89C5" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_1964_20515">
+<path d="M0 24C0 10.7452 10.7452 0 24 0H592C605.255 0 616 10.7452 616 24V326C616 339.255 605.255 350 592 350H24C10.7452 350 0 339.255 0 326V24Z" fill="white"/>
+</clipPath>
+<path id="stroke0_1964_20515" d="M517.617 253.287L520.798 285.096L524.646 243.055L451.331 215.349L517.617 253.287Z"/>
+<path id="stroke1_1964_20515" d="M520.798 285.096L517.617 253.287L503.301 267.601L520.798 285.096Z"/>
+</defs>
+</svg>
