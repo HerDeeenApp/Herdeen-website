@@ -16,6 +16,7 @@
 
   --color-foreground: #13181c; /* Figma: text/primary */
   --color-muted-foreground: #5b6268; /* Figma: text/secondary */
+  --color-ink: #110b2c; /* deep navy: section headings, Sisterhood text and button */
 
   --color-subtle: #acacac; /* placeholders, footer headings, captions */
 
@@ -127,7 +128,7 @@ body {
  */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate(var(--reveal-x, 0px), var(--reveal-y, 18px));
   transition:
     opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);

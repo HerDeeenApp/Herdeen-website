@@ -2,7 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function CountUp({ target, suffix = "" }: { target: number; suffix?: string }) {
+/**
+ * Counts from 0 to `target` the first time it scrolls into view.
+ * `decimals` for numbers like 4.9; `compact` shows 1000+ as "1K" (counting up through 250, 730…).
+ */
+export function CountUp({
+  target,
+  suffix = "",
+  decimals = 0,
+  compact = false,
+}: {
+  target: number;
+  suffix?: string;
+  decimals?: number;
+  compact?: boolean;
+}) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -26,7 +40,7 @@ export function CountUp({ target, suffix = "" }: { target: number; suffix?: stri
         startTime ??= time;
         const progress = Math.min((time - startTime) / 1400, 1);
         const eased = 1 - (1 - progress) ** 3;
-        setCount(Math.round(target * eased));
+        setCount(target * eased);
 
         if (progress < 1) frame = requestAnimationFrame(step);
       };
@@ -52,14 +66,24 @@ export function CountUp({ target, suffix = "" }: { target: number; suffix?: stri
     };
   }, [target]);
 
+  const format = (n: number) => {
+    if (compact && n >= 1000) {
+      const k = n / 1000;
+      return `${Number.isInteger(k) ? k : k.toFixed(1)}K`;
+    }
+    return n.toFixed(decimals);
+  };
+  // Round down while counting so it never shows the final value early.
+  const shown = count >= target ? target : Math.floor(count * 10 ** decimals) / 10 ** decimals;
+
   return (
     <>
       <span ref={ref} aria-hidden="true">
-        {count}
+        {format(shown)}
         {suffix}
       </span>
       <span className="sr-only">
-        {target}
+        {format(target)}
         {suffix}
       </span>
     </>

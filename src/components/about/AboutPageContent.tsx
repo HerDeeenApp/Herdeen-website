@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { PhoneSlot } from "@/components/home/phone/PhoneSlot";
-import { CountUp } from "./CountUp";
+import { CountUp } from "@/components/ui/CountUp";
 import { TeamCarousel } from "./TeamCarousel";
 
 const principles = [

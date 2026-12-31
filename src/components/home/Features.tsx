@@ -7,9 +7,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PhoneSlot } from "./phone/PhoneSlot";
 import { usePhoneVariant } from "./phone/PhoneJourney";
 
-const STEP = 2; // this section's place in the phone journey (see phone/screens.tsx)
+const STEP = 2; 
 
-// Order matches journeySteps[2] in phone/screens.tsx.
 const features = [
   {
     id: "planner",
@@ -28,18 +27,15 @@ const features = [
     phone: "right",
   },
   {
-    // DRAFT: no design yet for this tab, copy and layout are placeholders.
     id: "cycle",
     label: "Cycle",
-    title: "Worship in sync with your cycle.",
-    body: "Log your period and see which acts of worship fit each day.",
+    title: "Know your cycle and your purity.",
+    body: "Log your flow, mark when it ends, get Maliki ghusl steps.",
     cta: "Track your cycle",
     phone: "left",
   },
 ] as const;
 
-// Panel content slides out to one side and the new one slides in from the other.
-// Each line enters a little after the one above it.
 const line =
   "transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[state=active]:duration-700 group-data-[state=inactive]:opacity-0 motion-safe:group-data-[side=after]:translate-x-12 motion-safe:group-data-[side=before]:-translate-x-12";
 
@@ -49,14 +45,13 @@ export function Features() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
 
-  // The white pill sits behind the active tab and slides to the next one.
   useLayoutEffect(() => {
     const measure = () => {
       const el = tabs.current[active];
       if (el) setPill({ x: el.offsetLeft, w: el.offsetWidth });
     };
     measure();
-    const ro = new ResizeObserver(measure); // font swap or resize changes tab widths
+    const ro = new ResizeObserver(measure); 
     tabs.current.forEach((t) => t && ro.observe(t));
     return () => ro.disconnect();
   }, [active]);
@@ -94,7 +89,7 @@ export function Features() {
     <section
       id="features"
       aria-labelledby="features-heading"
-      className="overflow-x-clip px-5 pt-10 pb-16 sm:px-8 lg:pt-[4.4375rem] lg:pb-[5.875rem]"
+      className="overflow-x-clip px-5 pt-15 pb-15 lg:pt-19 lg:pb-[6.28rem]"
     >
       <h2 id="features-heading" className="sr-only">
         Features
@@ -105,7 +100,7 @@ export function Features() {
           role="tablist"
           aria-label="HerDeen features"
           onKeyDown={onKeyDown}
-          className="border-border relative flex gap-2 rounded-full border p-[5px] sm:gap-6"
+          className="border-border relative flex gap-6 rounded-full border p-1.25"
         >
           <span
             aria-hidden="true"
@@ -126,7 +121,7 @@ export function Features() {
               aria-controls={`feature-panel-${f.id}`}
               tabIndex={i === active ? 0 : -1}
               onClick={() => select(i)}
-              className={`focus-visible:outline-primary relative h-10 rounded-full px-6 text-sm transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              className={`focus-visible:outline-primary relative h-10 rounded-full px-6 py-[0.59rem] text-sm transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 i === active
                   ? `text-foreground font-medium ${pill ? "" : "bg-white shadow-[0_3px_8px_rgb(0_0_0/0.1)]"}`
                   : "text-muted-foreground hover:text-foreground"
@@ -138,9 +133,8 @@ export function Features() {
         </div>
       </Reveal>
 
-      <div className="mx-auto mt-10 flex max-w-[48.5625rem] flex-col items-center lg:mt-[6.75rem] lg:flex-row lg:items-start lg:justify-between">
-        {/* All panels share one grid cell, so switching never changes the height. */}
-        <Reveal delay={100} className="grid w-full max-w-[23.75rem] lg:mt-[11.84rem]">
+      <div className="mx-auto mt-15 flex max-w-195 flex-col items-center lg:mt-28 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal delay={100} className="grid w-full max-w-100">
           {features.map((f, i) => (
             <div
               key={f.id}
@@ -153,17 +147,17 @@ export function Features() {
               className="group invisible col-start-1 row-start-1 transition-[visibility] duration-200 data-[state=active]:visible data-[state=active]:duration-0"
             >
               <h3
-                className={`${line} text-[2.0625rem] leading-[2.625rem] font-semibold tracking-tight group-data-[state=active]:delay-[250ms] lg:text-[3.0625rem] lg:leading-[3.625rem]`}
+                className={`${line} text-[2rem] leading-[2.6rem] font-semibold tracking-tight group-data-[state=active]:delay-[250ms] lg:text-[3rem] lg:leading-14.5`}
               >
                 {f.title}
               </h3>
               <p
-                className={`${line} text-muted-foreground mt-[0.5625rem] text-base leading-[1.3125rem] group-data-[state=active]:delay-[325ms] lg:mt-6 lg:leading-6`}
+                className={`${line} text-muted-foreground mt-2.5 text-base leading-[1.3125rem] group-data-[state=active]:delay-[325ms] lg:mt-6 lg:leading-6`}
               >
                 {f.body}
               </p>
               <div
-                className={`${line} mt-5 group-data-[state=active]:delay-[400ms] lg:mt-[1.4375rem]`}
+                className={`${line} mt-5 group-data-[state=active]:delay-[400ms] lg:mt-6`}
               >
                 <Link
                   href={site.appUrl}
@@ -180,7 +174,7 @@ export function Features() {
         <PhoneSlot
           step={STEP}
           variant={active}
-          className={`mt-9 w-[13.125rem] shrink-0 lg:mt-0 lg:w-[18.0625rem] ${phoneLeft ? "lg:order-first" : ""}`}
+          className={`mt-10 w-[13.125rem] shrink-0 lg:mt-0 lg:w-[18.0625rem] ${phoneLeft ? "lg:order-first" : ""}`}
         />
       </div>
     </section>

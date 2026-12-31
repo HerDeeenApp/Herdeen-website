@@ -28,8 +28,8 @@ export const site = {
   ],
   themeColor: "#BC66FF",
   twitterHandle: "@OfficialHerDeen",
-  // TODO: App Store / Play Store link (or a download section) once available.
   appUrl: "/#get-the-app",
+  podcastUrl: "https://open.spotify.com/show/3DWz3TyE0Y5td4aQvpz970",
   socials: [
     { label: "X", href: "https://x.com/OfficialHerDeen" },
     { label: "Instagram", href: "https://www.instagram.com/herdeen_app" },
