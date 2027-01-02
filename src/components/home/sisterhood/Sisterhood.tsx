@@ -5,10 +5,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/lib/site";
 import { SisterhoodVideo } from "./SisterhoodVideo";
 
-// TODO: swap in the Sisterhood video (public/videos/). The about video stands in for now.
-const video = { src: "/videos/herdeen-about.mp4", poster: undefined };
+const video = {
+  src: "/videos/herdeen-01-community.mp4",
+  // First title frame, taken from the video (1.4s).
+  poster: "/videos/herdeen-01-community-poster.jpg",
+};
 
-// TODO: keep these up to date (or load them from the admin panel later).
 const stats = [
   { target: 1000, compact: true, suffix: "+", label: "Downloads" },
   { target: 4.9, decimals: 1, star: true, label: "App Store rating" },
@@ -19,30 +21,30 @@ export function Sisterhood() {
   return (
     <section
       aria-labelledby="sisterhood-heading"
-      className="bg-secondary text-ink overflow-x-clip px-5 pt-10 pb-12 sm:px-8 lg:pt-[6.1875rem] lg:pb-[4.9rem]"
+      className="bg-secondary text-ink overflow-x-clip px-5 py-10 lg:px-8 lg:py-25"
     >
-      <div className="mx-auto flex max-w-[30rem] flex-col items-center text-center lg:max-w-[40rem]">
+      <div className="mx-auto flex max-w-[20.9rem] flex-col items-center text-center lg:max-w-125">
         <Reveal as="div">
           <p className="text-xl leading-[1.4] font-semibold lg:text-2xl">The HerDeen Sisterhood</p>
         </Reveal>
         <Reveal delay={100}>
           <h2
             id="sisterhood-heading"
-            className="mt-[1.125rem] text-[2.0625rem] leading-[1.14] font-semibold tracking-tight lg:mt-4 lg:text-[3.0625rem] lg:leading-[3.5rem]"
+            className="mt-4 text-[2rem] leading-[1.14] font-semibold tracking-tight lg:text-[3rem] lg:leading-[3.6rem]"
           >
             You don&rsquo;t have to <br />
             balance it all alone.
           </h2>
         </Reveal>
         <Reveal delay={200}>
-          <p className="mx-auto mt-4 max-w-[27.5rem] text-base leading-6 lg:mt-5">
+          <p className="mx-auto mt-4 text-base leading-6">
             Join thousands of Muslimahs sharing routines, tips and reminders.
           </p>
         </Reveal>
         <Reveal delay={300} className="w-full lg:w-auto">
           <Link
             href={site.appUrl}
-            className="bg-ink mt-4 inline-flex h-[2.9375rem] w-full items-center justify-center rounded-full px-8 text-base font-semibold text-white transition-[box-shadow,filter,scale] duration-300 hover:shadow-[0_10px_24px_-8px_rgb(17_11_44/0.6)] hover:brightness-125 active:scale-[0.97] lg:mt-5 lg:w-auto"
+            className="bg-ink mt-4 inline-flex h-12 w-full items-center justify-center rounded-full px-8 text-base font-semibold text-white transition-[box-shadow,filter,scale] duration-300 hover:shadow-[0_10px_24px_-8px_rgb(17_11_44/0.6)] hover:brightness-125 active:scale-[0.97] lg:w-auto"
           >
             Get started
           </Link>
@@ -57,19 +59,19 @@ export function Sisterhood() {
         />
       </Reveal>
 
-      <div className="mx-auto mt-10 flex max-w-[60.3rem] flex-col items-center lg:mt-[4.375rem] lg:flex-row lg:justify-between">
+      <div className="mx-auto mt-8 flex max-w-[60.38rem] flex-col items-center lg:mt-17.5 lg:flex-row lg:justify-between">
         {stats.map((s, i) => (
           <Fragment key={s.label}>
             {i > 0 && (
               <Reveal
                 delay={i * 150}
-                className="bg-ink my-9 h-px w-full shrink-0 lg:my-0 lg:h-[7.375rem] lg:w-px"
+                className="bg-ink my-8 h-px w-full shrink-0 lg:my-0 lg:h-[7.375rem] lg:w-px"
               >
                 <span aria-hidden="true" />
               </Reveal>
             )}
             <Reveal delay={i * 150} className="flex flex-col items-center">
-              <p className="flex items-center gap-3 text-[2.3125rem] leading-none font-semibold tracking-tight tabular-nums lg:gap-3 lg:text-[3.9375rem]">
+              <p className="flex items-center gap-3 text-[2.25rem] leading-none font-semibold tracking-tight tabular-nums lg:text-[3.75rem]">
                 <CountUp
                   target={s.target}
                   decimals={s.decimals}
